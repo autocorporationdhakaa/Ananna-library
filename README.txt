@@ -1,15 +1,9 @@
-ANANNA'S LIBRARY — PREMIUM EDITION
+ANANNA'S LIBRARY — PREMIUM OPEN-BOOK EDITION
 
-Files:
-- index.html
-- styles.css
-- main.js
-- books.js
-- favicon.svg
+Upload the CONTENTS of this folder to the ROOT of your existing GitHub repository, replacing files with the same names. Do not upload the enclosing folder itself. Keep these exact names: index.html, styles.css, main.js, books.js, favicon.svg.
 
-Upload all five files to the ROOT of your existing GitHub repository, replacing the older files with the same names. Keep the filenames exactly as shown.
+The 3D library uses Three.js from jsDelivr and Google Fonts, so an internet connection is required. Tap ENTER THE LIBRARY to begin; this also enables the soft library-room ambience (mobile browsers block autoplay).
 
-GitHub Pages:
-Settings > Pages > Deploy from a branch > main > /(root) > Save
+How to read: tap a visible book on a shelf, or open Catalogue and choose a title. The book opens as a two-page spread. Use PREVIOUS / NEXT to turn pages.
 
-The 3D library uses Three.js from jsDelivr and Google Fonts, so the visitor needs an internet connection. Background ambient audio starts only after pressing ENTER THE LIBRARY, because mobile browsers block autoplay audio.
+GitHub Pages: Settings > Pages > Deploy from a branch > main > /(root) > Save. Wait for deployment, then refresh the live site.
