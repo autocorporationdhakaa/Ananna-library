@@ -1,9 +1,15 @@
-ANANNA'S LIBRARY — PREMIUM OPEN-BOOK EDITION
+ANANNA'S LIBRARY — UPDATED GITHUB PAGES BUILD
 
-Upload the CONTENTS of this folder to the ROOT of your existing GitHub repository, replacing files with the same names. Do not upload the enclosing folder itself. Keep these exact names: index.html, styles.css, main.js, books.js, favicon.svg.
+Upload these six files directly into the ROOT of your GitHub repository (not inside a folder):
+index.html, styles.css, main.js, books.js, favicon.svg, README.txt
 
-The 3D library uses Three.js from jsDelivr and Google Fonts, so an internet connection is required. Tap ENTER THE LIBRARY to begin; this also enables the soft library-room ambience (mobile browsers block autoplay).
+Choose Replace for files with the same names, then Commit changes. Wait for GitHub Pages to publish.
 
-How to read: tap a visible book on a shelf, or open Catalogue and choose a title. The book opens as a two-page spread. Use PREVIOUS / NEXT to turn pages.
+Controls:
+- On mobile: move with the lower-left joystick; drag the open scene to look around.
+- On desktop: W/A/S/D or arrow keys to move; drag to look.
+- Tap a 3D book or open Catalogue to read.
+- Use For Ananna to open her private corner.
+- Music is an original synthesized chill instrumental with soft room ambience. It is generated in the browser and does not use a commercial recording. Tap Music on/off to control it.
 
-GitHub Pages: Settings > Pages > Deploy from a branch > main > /(root) > Save. Wait for deployment, then refresh the live site.
+Note: Mobile browsers require a tap on ENTER or the Music button before audio can play.

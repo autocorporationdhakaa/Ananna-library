@@ -17,7 +17,7 @@
 
   <header class="topbar">
     <a class="brand" href="#" aria-label="Ananna's Library"><span class="brand-icon">✦</span><span><b>ANANNA'S LIBRARY</b><small>A WORLD DEDICATED TO YOU</small></span></a>
-    <nav><button id="catalogueBtn" class="nav-btn">Catalogue</button><button id="dedicationBtn" class="nav-btn">Dedication</button><button id="soundBtn" class="sound-btn" aria-label="Toggle sound">♫ <span>Sound off</span></button></nav>
+    <nav><button id="catalogueBtn" class="nav-btn">Catalogue</button><button id="dedicationBtn" class="nav-btn">Dedication</button><button id="anannaBtn" class="nav-btn">For Ananna</button><button id="soundBtn" class="sound-btn" aria-label="Toggle sound">♫ <span>Sound off</span></button></nav>
   </header>
 
   <section id="welcome" class="welcome-screen">
@@ -30,12 +30,14 @@
   <div class="mobile-ui">
     <div class="joystick" id="joystick"><div class="joy-ring"><div class="joy-knob" id="joyKnob"></div></div><small>MOVE</small></div>
     <div class="look-hint">DRAG TO LOOK AROUND</div>
-    <button id="mobileCatalogue" class="mobile-menu">☷</button>
+    <button id="mobileAnanna" class="mobile-ananna" aria-label="For Ananna">✧</button><button id="mobileCatalogue" class="mobile-menu">☷</button>
   </div>
 
   <div id="catalogue" class="panel hidden"><button class="close-btn" data-close="catalogue">×</button><div class="panel-kicker">THE COLLECTION</div><h2>Explore the shelves</h2><p class="panel-intro">Choose a story, a thought, or a little discovery.</p><div id="categoryList" class="category-list"></div><div id="bookGrid" class="book-grid"></div></div>
-  <div id="bookModal" class="modal hidden"><button class="close-btn" data-close="bookModal">×</button><div class="book-modal-inner"><div class="book-cover-art"><span>✦</span><small>ANANNA'S LIBRARY</small><b id="modalCoverTitle"></b></div><div class="book-reading"><div class="panel-kicker" id="modalCategory"></div><h2 id="modalTitle"></h2><p id="modalAuthor" class="book-author"></p><div id="modalPages" class="page-copy"></div><div class="page-controls"><button id="prevPage">← PREVIOUS</button><span id="pageNumber">PAGE 1</span><button id="nextPage">NEXT →</button></div></div></div></div>
+  <div id="bookModal" class="modal hidden"><button class="close-btn" data-close="bookModal">×</button><div class="reading-heading"><div class="panel-kicker" id="modalCategory"></div><h2 id="modalTitle"></h2><p id="modalAuthor" class="book-author"></p></div><div id="openBookSpread" class="open-book-spread"><section class="paper-page" id="leftPage"><span class="paper-brand">ANANNA'S LIBRARY</span><div id="leftPageText" class="page-copy"></div><span class="paper-number" id="leftPageNo">01</span></section><section class="paper-page" id="rightPage"><span class="paper-brand">A STORY FOR YOU</span><div id="rightPageText" class="page-copy"></div><span class="paper-number" id="rightPageNo">02</span></section></div><div class="page-controls"><button id="prevPage">← PREVIOUS</button><span id="pageNumber">PAGES 1–2</span><button id="nextPage">NEXT →</button></div></div>
   <div id="dedication" class="panel dedication hidden"><button class="close-btn" data-close="dedication">×</button><div class="dedication-symbol">✧</div><div class="panel-kicker">A NOTE FROM THE MAKER</div><h2>Dear Ananna,</h2><p>This little library is a place for you to wander, pause, and find something lovely. Every shelf holds a story; every quiet corner is a reminder that you deserve beautiful things.</p><p>May you always find a little wonder waiting for you.</p><div class="signature">Made with love <span>♥</span></div></div>
+
+  <section id="anannaCorner" class="panel ananna-corner hidden"><button class="close-btn" data-close="anannaCorner">×</button><div class="corner-eyebrow">A PLACE THAT IS ONLY YOURS</div><div class="corner-star">✧</div><div class="panel-kicker">ANANNA'S PRIVATE CORNER</div><h2>For the girl<br/>who makes things lovely.</h2><p class="corner-lead">A little corner away from the world. No rush, no noise — just a few words, soft moments, and stories saved for you.</p><div class="corner-rule"></div><article class="corner-note"><span>01 — A LITTLE NOTE</span><h3>Dear Ananna,</h3><p>I made this place with you in mind. Whenever the world feels too loud, I hope you can come here, slow down, and find a little peace. You deserve gentle days, beautiful stories, and every small thing that makes you smile.</p><p class="corner-sign">Always wishing you the loveliest things. <b>♥</b></p></article><div class="corner-bottom"><span>MADE ESPECIALLY FOR ANANNA</span><span>✦</span></div></section>
   <div class="toast" id="toast">Tap a book to open it</div>
   <script type="module" src="./main.js"></script>
 </body>
