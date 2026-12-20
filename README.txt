@@ -1,9 +1,15 @@
-ANANNA'S LIBRARY WEBSITE
+ANANNA'S LIBRARY — PREMIUM EDITION
 
-Files included: index.html, styles.css, main.js, books.js, favicon.svg, netlify.toml
+Files:
+- index.html
+- styles.css
+- main.js
+- books.js
+- favicon.svg
 
-IMPORTANT: Keep all files together in the same project folder. Do not paste all code into one file.
+Upload all five files to the ROOT of your existing GitHub repository, replacing the older files with the same names. Keep the filenames exactly as shown.
 
-To run: upload the whole folder to a static hosting service such as Netlify, or open it through a local web server. The project uses Three.js from a CDN, so an internet connection is required.
+GitHub Pages:
+Settings > Pages > Deploy from a branch > main > /(root) > Save
 
-If using Kodex: create these files with the exact names above and paste the matching file contents into each one. Then preview/deploy the project.
+The 3D library uses Three.js from jsDelivr and Google Fonts, so the visitor needs an internet connection. Background ambient audio starts only after pressing ENTER THE LIBRARY, because mobile browsers block autoplay audio.

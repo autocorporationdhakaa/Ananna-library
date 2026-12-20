@@ -1,126 +1,42 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#17130f">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <meta name="theme-color" content="#100d0a" />
+  <meta name="description" content="A quiet, beautiful library made just for Ananna." />
   <title>Ananna's Library — A world dedicated to you</title>
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
-  <link rel="stylesheet" href="./styles.css">
-  <script type="importmap">
-    {
-      "imports": {
-        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
-      }
-    }
-  </script>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 </head>
 <body>
-  <div id="loading" class="loading-screen">
-    <div class="loading-card">
-      <div class="ornament">✦</div>
-      <h1>Ananna's Library</h1>
-      <p>A little world, made just for you.</p>
-      <div class="loading-line"><span></span></div>
-      <small>Preparing your library…</small>
-    </div>
+  <div id="world"></div>
+  <div class="vignette"></div>
+  <div id="loading" class="loading"><div class="loader-mark">✦</div><div class="loader-title">ANANNA'S LIBRARY</div><div class="loader-sub">A little world, made just for you</div><div class="loader-track"><i></i></div></div>
+
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Ananna's Library"><span class="brand-icon">✦</span><span><b>ANANNA'S LIBRARY</b><small>A WORLD DEDICATED TO YOU</small></span></a>
+    <nav><button id="catalogueBtn" class="nav-btn">Catalogue</button><button id="dedicationBtn" class="nav-btn">Dedication</button><button id="soundBtn" class="sound-btn" aria-label="Toggle sound">♫ <span>Sound off</span></button></nav>
+  </header>
+
+  <section id="welcome" class="welcome-screen">
+    <div class="welcome-frame"><div class="welcome-kicker">A PRIVATE WORLD OF STORIES</div><div class="welcome-star">✧</div><h1>For Ananna<span>,</span></h1><p>Some places are made to be visited.<br/>This one was made with you in mind.</p><div class="welcome-rule"><i></i> <span>EST. WITH LOVE</span> <i></i></div><button id="enterBtn" class="enter-btn">ENTER THE LIBRARY <span>↗</span></button><small class="welcome-hint">BEST EXPERIENCED WITH HEADPHONES</small></div>
+  </section>
+
+  <div class="scene-caption"><span class="caption-dot"></span> THE GRAND READING ROOM <span class="caption-line"></span> MOVE TO EXPLORE</div>
+  <div class="controls-hint"><span>W A S D</span> MOVE <i>·</i> DRAG TO LOOK <i>·</i> TAP A BOOK TO READ</div>
+
+  <div class="mobile-ui">
+    <div class="joystick" id="joystick"><div class="joy-ring"><div class="joy-knob" id="joyKnob"></div></div><small>MOVE</small></div>
+    <div class="look-hint">DRAG TO LOOK AROUND</div>
+    <button id="mobileCatalogue" class="mobile-menu">☷</button>
   </div>
 
-  <div id="hud" class="hud hidden">
-    <div class="brand">
-      <span class="brand-mark">✦</span>
-      <div>
-        <strong>ANANNA'S LIBRARY</strong>
-        <small>A library dedicated to you</small>
-      </div>
-    </div>
-    <div class="hud-actions">
-      <button id="catalogueBtn" class="glass-btn">Catalogue</button>
-      <button id="dedicationBtn" class="glass-btn">Dedication</button>
-    </div>
-  </div>
-
-  <div id="welcome" class="welcome-panel hidden">
-    <div class="eyebrow">WELCOME TO YOUR LITTLE WORLD</div>
-    <h1>Dear Ananna,</h1>
-    <p>This library is dedicated to you. Wander through the shelves, choose a book, and discover a little story waiting inside.</p>
-    <button id="enterBtn" class="gold-btn">Enter the library <span>→</span></button>
-    <small>Desktop: WASD to walk · Mouse to look · Click a book to read</small>
-    <small class="mobile-hint">Mobile: use the arrows to walk and drag to look around.</small>
-  </div>
-
-  <div id="hint" class="hint hidden">Click a book to open it</div>
-
-  <div id="reader" class="overlay hidden" role="dialog" aria-modal="true">
-    <div class="reader-shell">
-      <button class="close-btn" data-close="reader" aria-label="Close">×</button>
-      <div class="reader-topline">
-        <span id="readerCategory">LOVE STORIES</span>
-        <span id="pageNumber">SPREAD 1</span>
-      </div>
-      <div class="book-spread">
-        <section class="book-page left-page">
-          <div class="page-ornament">✦</div>
-          <h2 id="readerTitle">A Little Story</h2>
-          <p id="readerSubtitle" class="subtitle"></p>
-          <div class="page-rule"></div>
-          <p id="readerText" class="reader-text"></p>
-          <div id="readerExtra" class="reader-extra"></div>
-          <div class="page-number-bottom" id="leftPageNum">01</div>
-        </section>
-        <section class="book-page right-page">
-          <div class="page-ornament">❦</div>
-          <p id="rightText" class="reader-text"></p>
-          <div id="rightExtra" class="reader-extra"></div>
-          <div class="page-number-bottom" id="rightPageNum">02</div>
-        </section>
-      </div>
-      <div class="reader-controls">
-        <button id="prevPage" class="outline-btn">← Previous</button>
-        <span id="chapterLabel">Chapter 1</span>
-        <button id="nextPage" class="gold-btn">Next page →</button>
-      </div>
-    </div>
-  </div>
-
-  <div id="catalogue" class="overlay hidden" role="dialog" aria-modal="true">
-    <div class="catalogue-panel">
-      <button class="close-btn" data-close="catalogue" aria-label="Close">×</button>
-      <div class="eyebrow">FIND SOMETHING TO READ</div>
-      <h2>The Catalogue</h2>
-      <p class="muted">Choose a category, then select a book to open it.</p>
-      <div id="categoryFilters" class="filters"></div>
-      <div id="bookList" class="book-list"></div>
-    </div>
-  </div>
-
-  <div id="dedication" class="overlay hidden" role="dialog" aria-modal="true">
-    <div class="dedication-card">
-      <button class="close-btn" data-close="dedication" aria-label="Close">×</button>
-      <div class="dedication-star">✦</div>
-      <div class="eyebrow">A NOTE FOR YOU</div>
-      <h2>Ananna,</h2>
-      <p class="dedication-main">This library is dedicated to you.</p>
-      <p class="dedication-copy">Every shelf holds a new world, every book has a story, and this little place was made with you in mind. I hope you find something here that makes you smile.</p>
-      <div class="signature">Made with love <span>♡</span></div>
-    </div>
-  </div>
-
-  <div id="toast" class="toast hidden"></div>
-
-  <div id="mobileControls" class="mobile-controls">
-    <div class="dpad">
-      <button data-move="forward">▲</button>
-      <div>
-        <button data-move="left">◀</button>
-        <button data-move="back">▼</button>
-        <button data-move="right">▶</button>
-      </div>
-    </div>
-    <div class="look-note">Drag the scene to look around</div>
-  </div>
-
-  <div class="bottom-note">A QUIET PLACE FOR STORIES · TAKE YOUR TIME</div>
+  <div id="catalogue" class="panel hidden"><button class="close-btn" data-close="catalogue">×</button><div class="panel-kicker">THE COLLECTION</div><h2>Explore the shelves</h2><p class="panel-intro">Choose a story, a thought, or a little discovery.</p><div id="categoryList" class="category-list"></div><div id="bookGrid" class="book-grid"></div></div>
+  <div id="bookModal" class="modal hidden"><button class="close-btn" data-close="bookModal">×</button><div class="book-modal-inner"><div class="book-cover-art"><span>✦</span><small>ANANNA'S LIBRARY</small><b id="modalCoverTitle"></b></div><div class="book-reading"><div class="panel-kicker" id="modalCategory"></div><h2 id="modalTitle"></h2><p id="modalAuthor" class="book-author"></p><div id="modalPages" class="page-copy"></div><div class="page-controls"><button id="prevPage">← PREVIOUS</button><span id="pageNumber">PAGE 1</span><button id="nextPage">NEXT →</button></div></div></div></div>
+  <div id="dedication" class="panel dedication hidden"><button class="close-btn" data-close="dedication">×</button><div class="dedication-symbol">✧</div><div class="panel-kicker">A NOTE FROM THE MAKER</div><h2>Dear Ananna,</h2><p>This little library is a place for you to wander, pause, and find something lovely. Every shelf holds a story; every quiet corner is a reminder that you deserve beautiful things.</p><p>May you always find a little wonder waiting for you.</p><div class="signature">Made with love <span>♥</span></div></div>
+  <div class="toast" id="toast">Tap a book to open it</div>
   <script type="module" src="./main.js"></script>
 </body>
 </html>
